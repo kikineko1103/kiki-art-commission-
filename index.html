@@ -1282,7 +1282,7 @@
     <section id="schedule" class="page-view">
         <div class="max-w-6xl w-full mx-auto px-4">
             <div id="public-schedule-list" aria-live="polite">
-                <iframe id="schedule-board-frame" title="委託進度公開看板" loading="lazy"></iframe>
+                <iframe id="schedule-board-frame" title="委託進度公開看板" loading="eager"></iframe>
                 <div class="schedule-loading rounded-2xl px-5 py-7 text-center">
                     <p class="font-bold">委託進度載入中…</p>
                     <p class="text-sm text-gray-500 mt-2">公開資訊會在這裡顯示。</p>
@@ -1659,10 +1659,10 @@
         const SCHEDULE_BOARD_URL = 'https://script.google.com/macros/s/AKfycbwnYBITpxwF52pvh784zoIYwlg7xV1AQuFkPwT5mVwq20UVivXEYygoHvi4SRE9m0nD5g/exec';
         const scheduleFrame = document.getElementById('schedule-board-frame');
         if (SCHEDULE_BOARD_URL && scheduleFrame) {
-            scheduleFrame.src = SCHEDULE_BOARD_URL;
-            scheduleFrame.style.display = 'block';
             const scheduleLoading = document.querySelector('#public-schedule-list .schedule-loading');
             scheduleFrame.addEventListener('load', () => { if (scheduleLoading) scheduleLoading.hidden = true; });
+            scheduleFrame.src = SCHEDULE_BOARD_URL;
+            scheduleFrame.style.display = 'block';
             window.addEventListener('message', (event) => {
                 if (event.source !== scheduleFrame.contentWindow || event.data?.type !== 'kiki-schedule-height') return;
                 scheduleFrame.style.height = `${Math.max(130, Math.min(Number(event.data.height) || 130, 2400))}px`;
