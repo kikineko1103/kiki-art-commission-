@@ -430,6 +430,7 @@
         #items .commission-cards > .hover-card { box-shadow: 0 12px 34px rgba(74,68,63,.06); }
         #portfolio .portfolio-item { border-radius: 18px; box-shadow: 0 8px 24px rgba(74,68,63,.08); }
         #schedule-board-frame { width: 100%; min-height: 130px; border: 0; display: none; }
+        #schedule .schedule-loading { background: rgba(255,255,255,.72); border: 1px solid rgba(142,130,121,.2); border-radius: 20px; color: var(--dark-text); }
         @media (prefers-reduced-motion: reduce) { .page-view > div { animation: none; } }
         @media (max-width: 767px) {
             #items .commission-cards > .hover-card { grid-template-columns: 1fr; padding: 16px; gap: 18px; }
@@ -470,7 +471,7 @@
             <span onclick="showPage('license')" class="nav-link px-1">授權範圍</span>
             <span onclick="showPage('items')" class="nav-link px-1">委託項目</span>
             <span onclick="showPage('portfolio')" class="nav-link px-1">作品集</span>
-            <span onclick="showPage('schedule')" class="nav-link px-1">委託排程</span>
+            <span onclick="showPage('schedule')" class="nav-link px-1">委託進度</span>
             <span onclick="showPage('faq')" class="nav-link px-1">Q&A</span>
         </div>
         <div class="lg:hidden text-[var(--taupe)] text-xl cursor-pointer" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></div>
@@ -483,7 +484,7 @@
         <span onclick="showPage('license')" class="nav-link px-1">授權範圍</span>
         <span onclick="showPage('items')" class="nav-link px-1">委託項目</span>
         <span onclick="showPage('portfolio')" class="nav-link px-1">作品集</span>
-        <span onclick="showPage('schedule')" class="nav-link px-1">委託排程</span>
+        <span onclick="showPage('schedule')" class="nav-link px-1">委託進度</span>
         <span onclick="showPage('faq')" class="nav-link px-1">Q&A</span>
     </div>
 
@@ -1253,7 +1254,7 @@
                             <p><i class="fas fa-envelope text-lime-300 mr-2"></i>收件信箱：kikineko1103@gmail.com</p>
                             <p><i class="fas fa-clock text-lime-300 mr-2"></i>通常於 3–5 天內回覆</p>
                         </div>
-                        <a href="#" onclick="showPage('schedule'); return false" class="inline-flex mt-6 items-center text-lime-300 font-bold text-sm hover:text-white">先查看委託排程 <i class="fas fa-arrow-right ml-2"></i></a>
+                        <a href="#" onclick="showPage('schedule'); return false" class="inline-flex mt-6 items-center text-lime-300 font-bold text-sm hover:text-white">先查看委託進度 <i class="fas fa-arrow-right ml-2"></i></a>
                     </div>
                     <form id="commission-request-form" class="commission-form grid sm:grid-cols-2 gap-5" action="https://formsubmit.co/ajax/kikineko1103@gmail.com" method="POST">
                         <input type="hidden" name="_subject" value="KIKI NEKO 網站委託申請">
@@ -1262,7 +1263,7 @@
                         <div><label for="request-name">稱呼 *</label><input id="request-name" name="稱呼" type="text" autocomplete="name" placeholder="怎麼稱呼你？" required></div>
                         <div><label for="request-email">Email *</label><input id="request-email" name="email" type="email" autocomplete="email" placeholder="方便回覆的信箱" required></div>
                         <div><label for="request-contact">社群／聯絡方式</label><input id="request-contact" name="社群或聯絡方式" type="text" placeholder="Discord、X 或其他帳號"></div>
-                        <div><label for="request-project">委託項目 *</label><select id="request-project" name="委託項目" required><option value="" disabled selected>請選擇項目</option><option>插畫</option><option>驚喜包</option><option>Q版／貼圖</option><option>Live2D／模型</option><option>其他／想先詢問</option></select></div>
+                        <div><label for="request-project">委託項目 *</label><select id="request-project" name="委託項目" required><option value="" disabled selected>請選擇項目</option><option>貼圖</option><option>瑟瑟吐舌</option><option>飯友</option><option>直播跳跳</option><option>Q版半身</option><option>Q版全身</option><option>人物頭像</option><option>人物半身</option><option>人物全身</option><option>夏日海灘驚喜包</option><option>三視圖</option><option>R-18 插畫</option></select></div>
                         <div><label for="request-budget">預算範圍</label><select id="request-budget" name="預算範圍"><option>尚未確定，請協助報價</option><option>NT$ 1,000 以下</option><option>NT$ 1,000–3,000</option><option>NT$ 3,000–8,000</option><option>NT$ 8,000 以上</option></select></div>
                         <div><label for="request-deadline">希望完成日期</label><input id="request-deadline" name="希望完成日期" type="date"></div>
                         <div class="sm:col-span-2"><label for="request-refs">參考資料連結</label><input id="request-refs" name="參考資料連結" type="url" placeholder="雲端資料、角色設定或參考圖片連結"></div>
@@ -1277,40 +1278,19 @@
         </div>
     </section>
 
-    <!-- 委託排程 -->
+    <!-- 委託進度 -->
     <section id="schedule" class="page-view">
         <div class="max-w-6xl w-full mx-auto px-4">
-            <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-8 items-start">
-                <div>
-                    <p class="text-xs tracking-[.25em] text-lime-300 mb-3">COMMISSION SCHEDULE</p>
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4">委託排程</h2>
-                    <p class="text-sm leading-7 text-gray-400 max-w-2xl">在這裡查看目前委託的排單與製作進度。更新內容由繪師管理，訪客只能查看公開進度。</p>
-                    <div class="schedule-panel mt-8 p-6 md:p-8">
-                        <div class="flex items-center justify-between gap-4 mb-6">
-                            <h3 class="text-xl font-bold">委託排單進度</h3>
-                            <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-lime-300"><i class="fas fa-circle text-[7px] mr-2"></i>公開資訊</span>
-                        </div>
-                        <div id="public-schedule-list" class="space-y-3" aria-live="polite">
-                            <iframe id="schedule-board-frame" title="公開委託排單進度" loading="lazy"></iframe>
-                            <div class="rounded-2xl border border-[var(--taupe)]/20 bg-white/50 px-5 py-6 text-center">
-                                <i class="fas fa-calendar-check text-2xl text-[var(--taupe)] mb-3"></i>
-                                <p class="font-bold text-[var(--dark-text)]">目前尚無公開排單</p>
-                                <p class="text-sm text-gray-500 mt-2">後台啟用後，這裡會顯示委託代稱、項目與目前進度。</p>
-                            </div>
-                        </div>
-                    </div>
+            <div id="public-schedule-list" aria-live="polite">
+                <iframe id="schedule-board-frame" title="委託進度公開看板" loading="lazy"></iframe>
+                <div class="schedule-loading rounded-2xl px-5 py-7 text-center">
+                    <p class="font-bold">委託進度載入中…</p>
+                    <p class="text-sm text-gray-500 mt-2">公開資訊會在這裡顯示。</p>
                 </div>
-                <div class="schedule-panel p-6 md:p-8">
-                    <h3 class="text-xl font-bold mb-2">進度說明</h3>
-                    <p class="text-sm text-gray-400 mb-6">公開進度會使用委託代稱，不顯示委託人聯絡資料或私下討論內容。</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-label="委託排程狀態">
-                        <div class="schedule-day p-4"><p class="text-xs text-gray-500 mb-3">排單中</p><p class="font-bold text-white">等待開始</p></div>
-                        <div class="schedule-day p-4"><p class="text-xs text-gray-500 mb-3">製作中</p><p class="font-bold text-white">草稿／完稿</p></div>
-                        <div class="schedule-day p-4"><p class="text-xs text-gray-500 mb-3">已完成</p><p class="font-bold text-white">交件完成</p></div>
-                    </div>
-                    <p class="mt-5 text-xs leading-6 text-gray-500">公開排單只供瀏覽；如需詢問新委託，請前往委託項目頁填寫表單。</p>
-                    <button onclick="showPage('items')" class="market-action w-full mt-6 px-6 py-3 rounded-full font-bold transition-all"><i class="fas fa-list mr-2"></i>前往委託項目</button>
-                </div>
+            </div>
+            <div class="max-w-3xl mx-auto mt-7 text-center">
+                <p class="text-sm text-gray-500 leading-7">公開進度只顯示繪師設定為「是」的委託人首字與 O 遮名、委託項目及目前階段。若想詢問委託，請填寫表單；送出詢問不會自動公開個人資料或排單。</p>
+                <button onclick="showPage('items'); setTimeout(() => document.getElementById('commission-request-form')?.scrollIntoView({behavior:'smooth',block:'start'}), 80)" class="market-action mt-5 px-7 py-3 rounded-full font-bold transition-all"><i class="fas fa-paper-plane mr-2"></i>前往填寫委託表單</button>
             </div>
         </div>
     </section>
@@ -1681,7 +1661,8 @@
         if (SCHEDULE_BOARD_URL && scheduleFrame) {
             scheduleFrame.src = SCHEDULE_BOARD_URL;
             scheduleFrame.style.display = 'block';
-            document.getElementById('public-schedule-list').replaceChildren(scheduleFrame);
+            const scheduleLoading = document.querySelector('#public-schedule-list .schedule-loading');
+            scheduleFrame.addEventListener('load', () => { if (scheduleLoading) scheduleLoading.hidden = true; });
             window.addEventListener('message', (event) => {
                 if (event.source !== scheduleFrame.contentWindow || event.data?.type !== 'kiki-schedule-height') return;
                 scheduleFrame.style.height = `${Math.max(130, Math.min(Number(event.data.height) || 130, 2400))}px`;
