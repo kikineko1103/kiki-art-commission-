@@ -14,6 +14,7 @@
             --soft-purple: #E2DFF2;        
             --dark-text: #4A443F;          
             --accent-purple: #B8C0E0;      
+            --accent-r18: #F87171;
             --fur-white: #FFFFFF;         
         }
 
@@ -431,14 +432,66 @@
         #portfolio .portfolio-item { border-radius: 18px; box-shadow: 0 8px 24px rgba(74,68,63,.08); }
         #schedule-board-frame { width: 100%; min-height: 130px; border: 0; display: none; }
         #schedule .schedule-loading { background: rgba(255,255,255,.72); border: 1px solid rgba(142,130,121,.2); border-radius: 20px; color: var(--dark-text); }
-        @media (prefers-reduced-motion: reduce) { .page-view > div { animation: none; } }
+        /* Commission refresh: compact, consistent cards and a focused request dialog. */
+        #items .commission-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        #items .commission-cards > .hover-card {
+            display: flex; height: auto; min-height: 0; aspect-ratio: auto; padding: 18px;
+            gap: 14px; border-radius: 22px; background: rgba(255,255,255,.94);
+            box-shadow: 0 10px 28px rgba(74,68,63,.07); transition: transform .28s ease, box-shadow .28s ease;
+        }
+        #items .commission-cards > .hover-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(74,68,63,.13); }
+        #items .commission-cards > .hover-card > span:first-child { top: 27px; left: 27px; padding: 5px 12px; }
+        #items .commission-cards > .hover-card > span:first-child.r18-label { top: 12px; left: 12px; transform: none; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--accent-r18); color: #fff; }
+        #items .commission-cards .slider-wrapper { height: 218px; min-height: 218px; border-radius: 16px; }
+        #items .commission-cards > .hover-card > .w-full.flex { padding: 0 4px 2px; flex: 1; }
+        #items .commission-cards h3 { font-size: 1.2rem; }
+        #items .commission-cards .text-red-500 { color: var(--accent-r18); }
+        #items .commission-cards .border-red-300 { border-color: rgba(180,71,82,.38); }
+        #items .commission-cards .bg-red-50 { background: rgba(180,71,82,.09); }
+        #items .commission-cards p { min-height: 3rem; }
+        #items .commission-form-overlay { position: fixed; inset: 0; z-index: 1200; width: min(1080px, calc(100% - 16px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(142,130,121,.24); border-radius: 26px; background: #fbf8f4; color: var(--dark-text); box-shadow: 0 30px 100px rgba(44,35,31,.28); }
+        #items .commission-form-overlay::backdrop { background: rgba(48,39,39,.48); backdrop-filter: blur(5px); animation: dialog-backdrop-in .28s ease both; }
+        #items .commission-form-overlay[open] { animation: dialog-in .32s cubic-bezier(.2,.75,.25,1) both; }
+        #items .commission-form-overlay.is-closing { animation: dialog-out .24s ease-in both; pointer-events: none; }
+        #items .commission-form-overlay.is-closing::backdrop { animation: dialog-backdrop-out .24s ease-in both; }
+        @keyframes dialog-in { from { opacity: 0; transform: translateY(34px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes dialog-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(24px) scale(.985); } }
+        @keyframes dialog-backdrop-in { from { background-color: rgba(48,39,39,0); backdrop-filter: blur(0); } to { background-color: rgba(48,39,39,.48); backdrop-filter: blur(5px); } }
+        @keyframes dialog-backdrop-out { from { background-color: rgba(48,39,39,.48); backdrop-filter: blur(5px); } to { background-color: rgba(48,39,39,0); backdrop-filter: blur(0); } }
+        .commission-fab { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 900; min-height: 54px; padding: 0 22px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; background: #75628f; color: white; box-shadow: 0 12px 28px rgba(81,61,107,.26); font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; }
+        .commission-fab:hover { transform: translateY(-3px); background: #624b7e; box-shadow: 0 16px 32px rgba(81,61,107,.32); }
+        .commission-fab:focus-visible, .dialog-close:focus-visible { outline: 3px solid #bd9de0; outline-offset: 3px; }
+        #mobile-menu.menu-enter { animation: menu-in .3s cubic-bezier(.2,.75,.25,1) both; transform-origin: top center; }
+        #mobile-menu.menu-exit { animation: menu-out .2s ease-in both; transform-origin: top center; pointer-events: none; }
+        @keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes menu-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
+        #schedule-board-frame { height: 1000px; min-height: 680px; overflow: hidden; }
+        #public-schedule-list { position: relative; min-height: 420px; }
+        #public-schedule-list .schedule-loading { position: absolute; inset: 16px 16px auto; z-index: 2; }
+        .step-flow { display: flex; align-items: flex-start; justify-content: center; gap: clamp(18px, 2vw, 30px); width: fit-content; max-width: 100%; margin: 0 auto 3rem; padding: 16px clamp(8px, 2vw, 20px); }
+        .step-flow > .group { flex: 0 0 clamp(68px, 7.3vw, 90px); min-width: 0; }
+        .step-flow .step-arrow { flex: 0 0 auto; margin: 31px 0 0; font-size: .9rem; }
+        .step-flow .step-diamond { width: 68px; height: 64px; margin: 0 auto 8px; transform: none; background: transparent; color: var(--dark-text); }
+        .step-flow .step-diamond i { position: absolute; inset: 0; display: grid; place-items: center; color: var(--taupe); font-size: 64px; transition: color .22s ease, transform .22s ease; }
+        .step-flow .step-diamond span { position: absolute; top: 68%; left: 50%; z-index: 1; transform: translate(-50%,-50%); color: #fff; font-size: 16px; line-height: 1; }
+        .step-flow .group:hover .step-diamond i { color: var(--accent-purple); transform: scale(1.1); }
+        .step-flow .group:hover .step-diamond span { color: #4a443f; }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            #items .commission-form-overlay > .commission-note > .grid { grid-template-columns: minmax(190px, .72fr) minmax(0, 1.28fr); gap: 22px; }
+        }
+        @media (max-width: 520px) { .step-flow { gap: 6px; padding-inline: 5px; } .step-flow > .group { flex-basis: clamp(34px, 8vw, 44px); } .step-flow .step-arrow { font-size: .66rem; margin-top: 20px; } .step-flow .step-diamond { width: 44px; height: 44px; } .step-flow .step-diamond i { font-size: 44px; } .step-flow .step-diamond span { top: 67%; font-size: 13px; } }
+        #schedule .schedule-panel { overflow: visible; }
+        @media (prefers-reduced-motion: reduce) { .page-view > div, #items .commission-form-overlay[open], #items .commission-form-overlay.is-closing, #items .commission-form-overlay::backdrop, #items .commission-form-overlay.is-closing::backdrop, #mobile-menu.menu-enter, #mobile-menu.menu-exit { animation: none; } #items .commission-cards > .hover-card, .commission-fab, .step-flow .step-diamond i { transition: none; } }
         @media (max-width: 767px) {
-            #items .commission-cards > .hover-card { grid-template-columns: 1fr; padding: 16px; gap: 18px; }
+            #items .commission-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+            #items .commission-cards > .hover-card { padding: 13px; gap: 12px; }
             #items .commission-cards > .hover-card > .w-full:first-of-type { grid-row: auto; }
-            #items .commission-cards .slider-wrapper { height: 240px; min-height: 0; }
+            #items .commission-cards .slider-wrapper { height: 190px; min-height: 190px; }
             #items .commission-cards > .hover-card > .w-full.flex { grid-column: 1; grid-row: auto; padding: 0 6px 8px; }
             #items .commission-cards > .hover-card > span:first-child { top: 24px; left: 24px; }
+            .commission-fab { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); min-height: 48px; padding: 0 17px; }
         }
+        @media (max-width: 480px) { #items .commission-cards { grid-template-columns: 1fr; } #items .commission-cards .slider-wrapper { height: 230px; min-height: 230px; } }
     </style>
 </head>
 <body class="no-select" oncontextmenu="return false;">
@@ -558,39 +611,39 @@
         <div class="max-w-5xl w-full mx-auto">
             <h2 class="text-3xl mb-12 text-center font-bold"><i class="fas fa-paw cat-icon"></i> 委託須知 <i class="fas fa-paw cat-icon"></i></h2>
             
-            <div class="flex items-center justify-between mb-16 px-4 md:px-10">
+            <div class="step-flow">
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>1</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>1</span></div>
                     <h4 class="font-bold text-xs md:text-sm">私訊詢問</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>2</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>2</span></div>
                     <h4 class="font-bold text-xs md:text-sm">排單等待</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>3</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>3</span></div>
                     <h4 class="font-bold text-xs md:text-sm">討論&報價</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>4</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>4</span></div>
                     <h4 class="font-bold text-xs md:text-sm">匯款</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>5</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>5</span></div>
                     <h4 class="font-bold text-xs md:text-sm">等待繪製</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>6</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>6</span></div>
                     <h4 class="font-bold text-xs md:text-sm">完稿交件</h4>
                 </div>
             </div>
@@ -646,33 +699,33 @@
         <div class="max-w-5xl w-full mx-auto">
             <h2 class="text-3xl mb-12 text-center font-bold"><i class="fas fa-paw cat-icon"></i> 繪圖流程 <i class="fas fa-paw cat-icon"></i></h2>
             
-            <div class="flex items-center justify-between mb-16 px-4 md:px-10">
+            <div class="step-flow">
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>1</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>1</span></div>
                     <h4 class="font-bold text-xs md:text-sm">私訊討論</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>2</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>2</span></div>
                     <h4 class="font-bold text-xs md:text-sm">草稿階段</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>3</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>3</span></div>
                     <h4 class="font-bold text-xs md:text-sm">精草階段</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>4</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>4</span></div>
                     <h4 class="font-bold text-xs md:text-sm">線色稿階段</h4>
                 </div>
                 <div class="step-arrow"><i class="fas fa-chevron-right rounded-full"></i></div>
                 
                 <div class="text-center flex-1 group">
-                    <div class="step-diamond group-hover:bg-[var(--accent-purple)] transition"><span>5</span></div>
+                    <div class="step-diamond"><i class="fas fa-paw" aria-hidden="true"></i><span>5</span></div>
                     <h4 class="font-bold text-xs md:text-sm">確認成品</h4>
                 </div>
             </div>
@@ -783,13 +836,8 @@
     <!-- 委託項目 -->
     <section id="items" class="page-view">
         <div class="max-w-6xl w-full mx-auto relative px-4">
-            <div class="flex flex-col md:flex-row items-center justify-center md:justify-between mb-12 gap-4">
-                <div class="w-10 h-10 hidden md:block"></div>
-                <h2 class="text-3xl font-bold text-center md:absolute md:left-1/2 md:-translate-x-1/2"><i class="fas fa-paw cat-icon"></i> 委託項目與報價 <i class="fas fa-paw cat-icon"></i></h2>
-                
-                <button onclick="document.getElementById('commission-form').scrollIntoView({behavior:'smooth'})" class="market-action px-6 py-2 rounded-full text-sm font-bold shadow-sm flex items-center transition-all">
-                    <i class="fas fa-paper-plane mr-2"></i> 填寫委託表單
-                </button>
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold"><i class="fas fa-paw cat-icon"></i> 委託項目與報價 <i class="fas fa-paw cat-icon"></i></h2>
             </div>
             
             <p class="text-[var(--taupe)] text-sm text-center mb-10 font-bold opacity-80">
@@ -1194,7 +1242,7 @@
 
                 <!-- 項目 12: R-18 插畫 -->
                 <div class="hover-card px-6 pb-6 pt-8 shadow-sm flex flex-col gap-4 relative">
-                    <span class="absolute top-0 left-1/2 -translate-x-1/2 text-[12px] bg-red-50 border border-t-0 border-red-300 px-6 py-1 rounded-b-xl text-red-500 font-bold z-20 shadow-sm tracking-widest">NSFW</span>
+                    <span class="r18-label absolute top-3 left-3 z-40 inline-flex items-center px-3 py-1 text-[11px] font-bold tracking-wider shadow-sm">R-18</span>
                     <div class="w-full">
                         <div class="slider-wrapper mb-0 rounded-lg overflow-hidden">
                             <div id="r18-overlay" class="absolute inset-0 bg-white/70 backdrop-blur-md z-30 flex flex-col items-center justify-center text-center p-4 transition-opacity duration-300">
@@ -1244,27 +1292,31 @@
 
             </div>
 
-            <div id="commission-form" class="commission-note mt-16 p-6 md:p-10">
+            <dialog id="commission-form" class="commission-form-overlay">
+              <div class="commission-note p-6 md:p-10" style="border:0;border-radius:0;background:transparent">
+                <div class="flex items-start justify-between gap-4 mb-6">
+                  <div><p class="text-xs tracking-[.25em] text-lime-300 mb-3">START A COMMISSION</p><h3 class="text-2xl md:text-3xl font-bold text-white mb-2">委託需求表單</h3><p class="text-sm text-gray-500">填寫內容會暫存在此裝置；關閉視窗後再次開啟仍會保留。</p></div>
+                  <button type="button" class="dialog-close shrink-0 w-11 h-11 rounded-full border border-stone-300 text-stone-600 hover:bg-purple-100" aria-label="暫存並關閉表單" onclick="closeCommissionForm()"><i class="fas fa-times" aria-hidden="true"></i></button>
+                </div>
                 <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start">
                     <div>
-                        <p class="text-xs tracking-[.25em] text-lime-300 mb-3">START A COMMISSION</p>
-                        <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">委託需求表單</h3>
-                        <p class="text-sm leading-7 text-gray-400">填寫後會寄送至繪師信箱，收到後將依排程與需求回覆報價。送出前請先確認已閱讀委託須知。</p>
+                        <p class="text-sm leading-7 text-gray-400">
+                        填寫後會送達繪師收件信箱，並依排程與需求回覆報價。送出前請先確認已閱讀委託須知。</p>
                         <div class="mt-6 space-y-3 text-sm text-gray-300">
-                            <p><i class="fas fa-envelope text-lime-300 mr-2"></i>收件信箱：kikineko1103@gmail.com</p>
+                            <p><i class="fab fa-discord text-lime-300 mr-2"></i>Discord 私訊：kikineko_art1103</p>
                             <p><i class="fas fa-clock text-lime-300 mr-2"></i>通常於 3–5 天內回覆</p>
                         </div>
-                        <a href="#" onclick="showPage('schedule'); return false" class="inline-flex mt-6 items-center text-lime-300 font-bold text-sm hover:text-white">先查看委託進度 <i class="fas fa-arrow-right ml-2"></i></a>
+                        <a href="#" onclick="closeCommissionForm(); setTimeout(() => showPage('schedule'), 240); return false" class="inline-flex mt-6 items-center text-lime-300 font-bold text-sm hover:text-white">先查看委託進度 <i class="fas fa-arrow-right ml-2"></i></a>
                     </div>
                     <form id="commission-request-form" class="commission-form grid sm:grid-cols-2 gap-5" action="https://formsubmit.co/ajax/kikineko1103@gmail.com" method="POST">
                         <input type="hidden" name="_subject" value="KIKI NEKO 網站委託申請">
                         <input type="hidden" name="_template" value="table">
                         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="!hidden">
                         <div><label for="request-name">稱呼 *</label><input id="request-name" name="稱呼" type="text" autocomplete="name" placeholder="怎麼稱呼你？" required></div>
-                        <div><label for="request-email">Email *</label><input id="request-email" name="email" type="email" autocomplete="email" placeholder="方便回覆的信箱" required></div>
-                        <div><label for="request-contact">社群／聯絡方式</label><input id="request-contact" name="社群或聯絡方式" type="text" placeholder="Discord、X 或其他帳號"></div>
+                        <div><label for="request-social">社群連結 *</label><input id="request-social" name="社群連結" type="url" placeholder="X 或其他帳號的個人頁面連結" required></div>
+                        <div><label for="request-contact">聯絡方式</label><input id="request-contact" name="聯絡方式" type="text" placeholder="Discord 名稱"></div>
                         <div><label for="request-project">委託項目 *</label><select id="request-project" name="委託項目" required><option value="" disabled selected>請選擇項目</option><option>貼圖</option><option>瑟瑟吐舌</option><option>飯友</option><option>直播跳跳</option><option>Q版半身</option><option>Q版全身</option><option>人物頭像</option><option>人物半身</option><option>人物全身</option><option>夏日海灘驚喜包</option><option>三視圖</option><option>R-18 插畫</option></select></div>
-                        <div><label for="request-budget">預算範圍</label><select id="request-budget" name="預算範圍"><option>尚未確定，請協助報價</option><option>NT$ 1,000 以下</option><option>NT$ 1,000–3,000</option><option>NT$ 3,000–8,000</option><option>NT$ 8,000 以上</option></select></div>
+                        <div><label for="request-license">授權範圍</label><select id="request-license" name="授權範圍"><option value="">請選擇授權範圍</option><option>一般商用</option><option>印刷商用（一般商用 × 1.2）</option><option>買斷（一般商用 × 2）</option><option>模板（不適用買斷）</option><option>驚喜包</option></select></div>
                         <div><label for="request-deadline">希望完成日期</label><input id="request-deadline" name="希望完成日期" type="date"></div>
                         <div class="sm:col-span-2"><label for="request-refs">參考資料連結</label><input id="request-refs" name="參考資料連結" type="url" placeholder="雲端資料、角色設定或參考圖片連結"></div>
                         <div class="sm:col-span-2"><label for="request-details">委託內容與用途 *</label><textarea id="request-details" name="委託內容與用途" rows="5" placeholder="請描述角色、構圖、使用用途、商用需求及其他希望補充的內容" required></textarea></div>
@@ -1274,7 +1326,8 @@
                         </div>
                     </form>
                 </div>
-            </div>
+              </div>
+            </dialog>
         </div>
     </section>
 
@@ -1282,15 +1335,14 @@
     <section id="schedule" class="page-view">
         <div class="max-w-6xl w-full mx-auto px-4">
             <div id="public-schedule-list" aria-live="polite">
-                <iframe id="schedule-board-frame" title="委託進度公開看板" loading="eager"></iframe>
-                <div class="schedule-loading rounded-2xl px-5 py-7 text-center">
+                <iframe id="schedule-board-frame" title="委託進度公開看板" loading="eager" scrolling="no"></iframe>
+                <div class="schedule-loading rounded-2xl px-5 py-7 text-center" role="status" aria-live="polite">
                     <p class="font-bold">委託進度載入中…</p>
-                    <p class="text-sm text-gray-500 mt-2">公開資訊會在這裡顯示。</p>
                 </div>
             </div>
             <div class="max-w-3xl mx-auto mt-7 text-center">
                 <p class="text-sm text-gray-500 leading-7">公開進度只顯示繪師設定為「是」的委託人首字與 O 遮名、委託項目及目前階段。若想詢問委託，請填寫表單；送出詢問不會自動公開個人資料或排單。</p>
-                <button onclick="showPage('items'); setTimeout(() => document.getElementById('commission-request-form')?.scrollIntoView({behavior:'smooth',block:'start'}), 80)" class="market-action mt-5 px-7 py-3 rounded-full font-bold transition-all"><i class="fas fa-paper-plane mr-2"></i>前往填寫委託表單</button>
+                <button onclick="openCommissionForm()" class="market-action mt-5 px-7 py-3 rounded-full font-bold transition-all"><i class="fas fa-paper-plane mr-2"></i>前往填寫委託表單</button>
             </div>
         </div>
     </section>
@@ -1651,6 +1703,10 @@
         © 2026 ききねこ / KIKI NEKO. All Rights Reserved.
     </footer>
 
+    <button type="button" class="commission-fab" onclick="openCommissionForm()" aria-haspopup="dialog" aria-controls="commission-form">
+        <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i>委託詢問
+    </button>
+
 
     <!-- JavaScript 腳本 -->
     <script>
@@ -1660,12 +1716,13 @@
         const scheduleFrame = document.getElementById('schedule-board-frame');
         if (SCHEDULE_BOARD_URL && scheduleFrame) {
             const scheduleLoading = document.querySelector('#public-schedule-list .schedule-loading');
-            scheduleFrame.addEventListener('load', () => { if (scheduleLoading) scheduleLoading.hidden = true; });
+            scheduleFrame.addEventListener('load', () => { if (scheduleLoading) scheduleLoading.hidden = true; }, { once: true });
             scheduleFrame.src = SCHEDULE_BOARD_URL;
             scheduleFrame.style.display = 'block';
             window.addEventListener('message', (event) => {
                 if (event.source !== scheduleFrame.contentWindow || event.data?.type !== 'kiki-schedule-height') return;
-                scheduleFrame.style.height = `${Math.max(130, Math.min(Number(event.data.height) || 130, 2400))}px`;
+                scheduleFrame.style.height = `${Math.max(130, Number(event.data.height) || 130)}px`;
+                if (scheduleLoading) scheduleLoading.hidden = true;
             });
         }
 
@@ -1705,24 +1762,31 @@
 
             sessionStorage.setItem('currentPage', pageId);
 
-            const menu = document.getElementById('mobile-menu');
-            if (menu && !menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
-                menu.classList.remove('flex');
-            }
+            closeMobileMenu();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            if(menu.classList.contains('hidden')) {
+            if (menu.classList.contains('hidden')) {
                 menu.classList.remove('hidden');
                 menu.classList.add('flex');
+                menu.classList.remove('menu-exit');
+                menu.classList.add('menu-enter');
             } else {
-                menu.classList.add('hidden');
-                menu.classList.remove('flex');
+                closeMobileMenu();
             }
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu || menu.classList.contains('hidden') || menu.classList.contains('menu-exit')) return;
+            menu.classList.remove('menu-enter');
+            menu.classList.add('menu-exit');
+            setTimeout(() => {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex', 'menu-exit');
+            }, 200);
         }
 
         // 幻燈片輪播邏輯
@@ -1940,8 +2004,52 @@
             }, 350); // 時間對應上方的 opacity 0.35s 動畫
         }
 
-        // 以 FormSubmit 收件服務處理靜態網站表單，不需要網站自架郵件伺服器。
+        // 表單以原生對話窗開啟；欄位內容保留在目前分頁的 sessionStorage。
+        const commissionDraftKey = 'kiki-commission-draft-v1';
+        function openCommissionForm() {
+            const dialog = document.getElementById('commission-form');
+            if (!dialog || dialog.open) return;
+            if (!document.getElementById('items')?.classList.contains('active')) showPage('items');
+            requestAnimationFrame(() => {
+                dialog.classList.remove('is-closing');
+                dialog.showModal();
+            });
+        }
+        function closeCommissionForm() {
+            const dialog = document.getElementById('commission-form');
+            if (!dialog?.open || dialog.classList.contains('is-closing')) return;
+            dialog.classList.add('is-closing');
+            setTimeout(() => {
+                dialog.close();
+                dialog.classList.remove('is-closing');
+            }, 240);
+        }
+        const commissionDialog = document.getElementById('commission-form');
         const commissionForm = document.getElementById('commission-request-form');
+        if (commissionForm) {
+            try {
+                const savedDraft = JSON.parse(sessionStorage.getItem(commissionDraftKey) || '{}');
+                for (const field of commissionForm.elements) {
+                    if (field.name && Object.prototype.hasOwnProperty.call(savedDraft, field.name) && field.name !== '_honey') field.value = savedDraft[field.name];
+                }
+            } catch (_) {}
+            const saveCommissionDraft = () => {
+                const draft = {};
+                for (const field of commissionForm.elements) if (field.name && field.name !== '_honey') draft[field.name] = field.value;
+                sessionStorage.setItem(commissionDraftKey, JSON.stringify(draft));
+            };
+            commissionForm.addEventListener('input', saveCommissionDraft);
+            commissionForm.addEventListener('change', saveCommissionDraft);
+            commissionDialog?.addEventListener('click', (event) => {
+                if (event.target === commissionDialog) closeCommissionForm();
+            });
+            commissionDialog?.addEventListener('cancel', (event) => {
+                event.preventDefault();
+                closeCommissionForm();
+            });
+        }
+
+        // 以 FormSubmit 收件服務處理靜態網站表單，不需要網站自架郵件伺服器。
         if (commissionForm) {
             commissionForm.addEventListener('submit', async (event) => {
                 event.preventDefault();
@@ -1954,7 +2062,6 @@
                 status.textContent = '表單送出中，請稍候…';
                 status.className = 'form-status text-sm text-lime-300';
                 try {
-                    fields._replyto = fields.email;
                     const response = await fetch(commissionForm.action, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1964,14 +2071,15 @@
                     if (!response.ok || result.success === false || result.success === 'false') {
                         throw new Error(result.message || 'submission failed');
                     }
-                    status.textContent = '已送出委託詢問，謝謝！我會在 3–5 天內以 Email 回覆。';
+                    status.textContent = '已送出委託詢問，謝謝！我會透過你提供的社群連結或聯絡方式回覆。';
                     status.className = 'form-status text-sm text-lime-300';
                     commissionForm.reset();
+                    sessionStorage.removeItem(commissionDraftKey);
                 } catch (error) {
                     const detail = String(error?.message || '');
                     status.textContent = detail.toLowerCase().includes('confirm') || detail.toLowerCase().includes('activate')
                         ? '收件信箱尚待啟用，請繪師先完成 FormSubmit 寄出的驗證信，再重新送出。'
-                        : '表單尚未成功送達。請稍後重試，或直接寄信至 kikineko1103@gmail.com。';
+                        : '表單尚未成功送達。請稍後重試，或透過 Discord 私訊 kikineko_art1103。';
                     status.className = 'form-status text-sm text-amber-300';
                 } finally {
                     submitButton.disabled = false;
@@ -1985,9 +2093,8 @@
             // 支援直接開啟委託項目、作品集或排程網址。
             const requestedPage = window.location.hash.slice(1);
             const requestedSection = document.getElementById(requestedPage);
-            if (requestedSection?.classList.contains('page-view')) {
-                showPage(requestedPage, false);
-            }
+            const initialPage = requestedSection?.classList.contains('page-view') ? requestedPage : 'home';
+            showPage(initialPage, false);
 
             // 生成貓掌背景裝飾
             const pawBg = document.getElementById('pawBg');
@@ -2003,8 +2110,6 @@
                 }
             }
             
-            // 初始化選單
-            document.querySelector('.nav-link').classList.add('active');
         });
     </script>
 </body>
