@@ -1973,18 +1973,24 @@
                 status.textContent = '表單送出中，請稍候…';
                 status.className = 'form-status text-sm text-lime-300';
                 try {
+                    fields._replyto = fields.email;
                     const response = await fetch(commissionForm.action, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: JSON.stringify(fields)
                     });
-                    const result = await response.json();
-                    if (!response.ok || result.success === false) throw new Error(result.message || 'submission failed');
+                    const result = await response.json().catch(() => ({}));
+                    if (!response.ok || result.success === false || result.success === 'false') {
+                        throw new Error(result.message || 'submission failed');
+                    }
                     status.textContent = '已送出委託詢問，謝謝！我會在 3–5 天內以 Email 回覆。';
                     status.className = 'form-status text-sm text-lime-300';
                     commissionForm.reset();
                 } catch (error) {
-                    status.textContent = '目前無法送出。請確認網站已上線後再試一次，或直接寄信至 kikineko1103@gmail.com。';
+                    const detail = String(error?.message || '');
+                    status.textContent = detail.toLowerCase().includes('confirm') || detail.toLowerCase().includes('activate')
+                        ? '收件信箱尚待啟用，請繪師先完成 FormSubmit 寄出的驗證信，再重新送出。'
+                        : '表單尚未成功送達。請稍後重試，或直接寄信至 kikineko1103@gmail.com。';
                     status.className = 'form-status text-sm text-amber-300';
                 } finally {
                     submitButton.disabled = false;
@@ -1995,6 +2001,13 @@
 
         // 頁面載入初始化
         document.addEventListener('DOMContentLoaded', () => {
+            // 支援直接開啟委託項目、作品集或排程網址。
+            const requestedPage = window.location.hash.slice(1);
+            const requestedSection = document.getElementById(requestedPage);
+            if (requestedSection?.classList.contains('page-view')) {
+                showPage(requestedPage, false);
+            }
+
             // 生成貓掌背景裝飾
             const pawBg = document.getElementById('pawBg');
             if (pawBg) {
