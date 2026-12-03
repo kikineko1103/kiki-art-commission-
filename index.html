@@ -24,7 +24,6 @@
             overflow-x: hidden;
             margin: 0;
             padding: 0;
-            zoom: 1.05;
         }
 
         /* 阻擋拖曳、反白以及手機端長按選單 (防下載防護) */
@@ -360,6 +359,85 @@
             border: 1px solid rgba(239, 68, 68, 0.2);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
         }
+
+        /* Commission and portfolio layout */
+        #items, #portfolio, #schedule {
+            background: var(--bg-very-light-brown);
+            color: var(--dark-text);
+            align-items: stretch;
+            justify-content: flex-start;
+            padding-top: 112px;
+        }
+        #items .max-w-6xl, #portfolio .max-w-6xl, #schedule .max-w-6xl { max-width: 1360px; }
+        #items h2, #portfolio h2, #schedule h2 { color: var(--dark-text); }
+        #items .commission-cards { grid-template-columns: 1fr; gap: 18px; }
+        #items .commission-cards > .hover-card {
+            display: grid;
+            grid-template-columns: minmax(240px, 39%) minmax(0, 1fr);
+            gap: 0 28px;
+            align-items: stretch;
+            height: auto;
+            min-height: 290px;
+            padding: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(142,130,121,.16);
+            border-radius: 28px;
+            background: rgba(255,255,255,.9);
+            box-shadow: none;
+        }
+        #items .commission-cards > .hover-card:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(0,0,0,.2); }
+        #items .commission-cards > .hover-card > span:first-child { left: 24px; transform: none; border-radius: 999px; top: 18px; padding: 5px 14px; background: var(--soft-purple); color: var(--taupe); }
+        #items .commission-cards > .hover-card > .w-full:first-of-type { grid-row: 1 / span 2; min-width: 0; }
+        #items .commission-cards .slider-wrapper { height: 100%; min-height: 240px; border-radius: 20px; background: #fdfbfa; }
+        #items .commission-cards > .hover-card > .w-full.flex { grid-column: 2; grid-row: 1 / span 2; padding: 10px 30px 6px 0; }
+        #items .commission-cards h3 { color: var(--dark-text); font-size: clamp(1.25rem, 2vw, 1.65rem); }
+        #items .commission-cards p, #items .commission-cards .text-gray-500 { color: #6b625c; }
+        #items .commission-cards .border-gray-200 { border-color: rgba(142,130,121,.2); }
+        #items .commission-cards .text-\[var\(--taupe\)\] { color: var(--taupe); }
+        #items .market-action, #schedule .market-action { background: var(--taupe); color: white; }
+        #items .market-action:hover, #schedule .market-action:hover { background: var(--accent-purple); color: var(--dark-text); }
+        #items .market-subnav a, #portfolio .market-subnav a, #schedule .market-subnav a { color: var(--taupe); border-color: rgba(142,130,121,.3); }
+        #items .market-subnav a:hover, #portfolio .market-subnav a:hover, #schedule .market-subnav a:hover { color: var(--dark-text); border-color: var(--accent-purple); }
+        #items .commission-note, #schedule .schedule-panel { background: rgba(255,255,255,.72); border: 1px solid rgba(142,130,121,.2); border-radius: 24px; }
+        #items .commission-form input, #items .commission-form select, #items .commission-form textarea {
+            width: 100%; border: 1px solid rgba(142,130,121,.3); border-radius: 12px; background: #fff;
+            color: var(--dark-text); padding: 12px 14px; outline: none; transition: border-color .2s;
+        }
+        #items .commission-form input:focus, #items .commission-form select:focus, #items .commission-form textarea:focus { border-color: var(--accent-purple); }
+        #items .commission-form input::placeholder, #items .commission-form textarea::placeholder { color: #8e8279; }
+        #items .commission-form label { color: var(--dark-text); font-size: .85rem; font-weight: 700; display: block; margin-bottom: 8px; }
+        #items .commission-form .form-status { min-height: 1.5rem; }
+        #portfolio .portfolio-tab, #portfolio .sub-tab-btn { border-color: rgba(142,130,121,.3); color: var(--taupe); background: rgba(255,255,255,.8); }
+        #portfolio .portfolio-tab.bg-\[var\(--taupe\)\], #portfolio .sub-tab-btn.active { background: var(--taupe); color: white; border-color: var(--taupe); }
+        #portfolio .portfolio-item { border: 1px solid rgba(142,130,121,.16); background: rgba(255,255,255,.9); }
+        #portfolio .sub-tab-btn:hover { color: white; background: var(--taupe); border-color: var(--taupe); }
+        #schedule .schedule-day { border: 1px solid rgba(142,130,121,.18); background: rgba(255,255,255,.5); border-radius: 16px; min-height: 106px; }
+        #schedule .schedule-dot { color: var(--taupe); }
+        #schedule .schedule-panel .text-white, #items #commission-form h3 { color: var(--dark-text); }
+        #schedule .schedule-panel .border-white\/10 { border-color: rgba(142,130,121,.2); }
+        #schedule .schedule-panel .bg-white\/10 { background: var(--soft-purple); }
+        #schedule .text-gray-300, #schedule .text-gray-400, #schedule .text-gray-500 { color: #6b625c; }
+        #items .text-gray-300, #items .text-gray-400, #portfolio .text-gray-300, #portfolio .text-gray-400 { color: #6b625c; }
+        #items .text-lime-300, #schedule .text-lime-300 { color: var(--taupe); }
+        #items .bg-white\/10, #schedule .bg-white\/10 { background: var(--soft-purple); color: var(--taupe); }
+        .glass-nav { background: rgba(245,240,234,.94); border-bottom: 1px solid rgba(142,130,121,.18); backdrop-filter: blur(14px); }
+        .page-view { padding: 112px 24px 76px; }
+        .page-view > div { animation: page-arrive .42s ease both; }
+        @keyframes page-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #home { min-height: 100svh; background: radial-gradient(ellipse at 50% 44%, rgba(226,223,242,.72), transparent 50%); }
+        #home h1 { color: var(--dark-text); letter-spacing: .08em; }
+        #items > div, #portfolio > div, #schedule > div { width: 100%; }
+        #items .commission-cards > .hover-card { box-shadow: 0 12px 34px rgba(74,68,63,.06); }
+        #portfolio .portfolio-item { border-radius: 18px; box-shadow: 0 8px 24px rgba(74,68,63,.08); }
+        #schedule-board-frame { width: 100%; min-height: 130px; border: 0; display: none; }
+        @media (prefers-reduced-motion: reduce) { .page-view > div { animation: none; } }
+        @media (max-width: 767px) {
+            #items .commission-cards > .hover-card { grid-template-columns: 1fr; padding: 16px; gap: 18px; }
+            #items .commission-cards > .hover-card > .w-full:first-of-type { grid-row: auto; }
+            #items .commission-cards .slider-wrapper { height: 240px; min-height: 0; }
+            #items .commission-cards > .hover-card > .w-full.flex { grid-column: 1; grid-row: auto; padding: 0 6px 8px; }
+            #items .commission-cards > .hover-card > span:first-child { top: 24px; left: 24px; }
+        }
     </style>
 </head>
 <body class="no-select" oncontextmenu="return false;">
@@ -381,7 +459,7 @@
                 <i class="fas fa-cat mr-3 text-[var(--taupe)]"></i> ききねこ / KIKI NEKO
             </div>
             <div class="text-[10px] text-[var(--taupe)] opacity-60 mt-0.5 ml-8 font-medium tracking-widest">
-                最後更新日期：2026/10/07
+                最後更新日期：2026/12/03
             </div>
         </div>
         
@@ -392,6 +470,7 @@
             <span onclick="showPage('license')" class="nav-link px-1">授權範圍</span>
             <span onclick="showPage('items')" class="nav-link px-1">委託項目</span>
             <span onclick="showPage('portfolio')" class="nav-link px-1">作品集</span>
+            <span onclick="showPage('schedule')" class="nav-link px-1">委託排程</span>
             <span onclick="showPage('faq')" class="nav-link px-1">Q&A</span>
         </div>
         <div class="lg:hidden text-[var(--taupe)] text-xl cursor-pointer" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></div>
@@ -404,6 +483,7 @@
         <span onclick="showPage('license')" class="nav-link px-1">授權範圍</span>
         <span onclick="showPage('items')" class="nav-link px-1">委託項目</span>
         <span onclick="showPage('portfolio')" class="nav-link px-1">作品集</span>
+        <span onclick="showPage('schedule')" class="nav-link px-1">委託排程</span>
         <span onclick="showPage('faq')" class="nav-link px-1">Q&A</span>
     </div>
 
@@ -706,16 +786,16 @@
                 <div class="w-10 h-10 hidden md:block"></div>
                 <h2 class="text-3xl font-bold text-center md:absolute md:left-1/2 md:-translate-x-1/2"><i class="fas fa-paw cat-icon"></i> 委託項目與報價 <i class="fas fa-paw cat-icon"></i></h2>
                 
-                <div class="bg-white/80 border border-[var(--taupe)] text-[var(--taupe)] px-6 py-2 rounded-full text-sm font-bold shadow-sm flex items-center cursor-default hover:bg-[var(--taupe)] hover:text-white transition-all">
-                    <i class="fab fa-discord mr-2"></i> 委託需求請私訊DC
-                </div>
+                <button onclick="document.getElementById('commission-form').scrollIntoView({behavior:'smooth'})" class="market-action px-6 py-2 rounded-full text-sm font-bold shadow-sm flex items-center transition-all">
+                    <i class="fas fa-paper-plane mr-2"></i> 填寫委託表單
+                </button>
             </div>
             
             <p class="text-[var(--taupe)] text-sm text-center mb-10 font-bold opacity-80">
                 至"Twitter"參考新圖,每個時期都有所落差,圖示僅供參考。<br>價格均為底價,會依照複雜度﹑人數及要求調整金額。
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="grid commission-cards grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
                 <!-- 項目 1: 貼圖 -->
                 <div class="hover-card px-6 pb-6 pt-8 shadow-sm flex flex-col gap-4 relative">
                     <span class="absolute top-0 left-1/2 -translate-x-1/2 text-[12px] bg-[var(--soft-purple)] px-6 py-1 rounded-b-xl text-[var(--taupe)] font-bold z-20 shadow-sm tracking-widest">模板</span>
@@ -1162,6 +1242,76 @@
                 </div>
 
             </div>
+
+            <div id="commission-form" class="commission-note mt-16 p-6 md:p-10">
+                <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start">
+                    <div>
+                        <p class="text-xs tracking-[.25em] text-lime-300 mb-3">START A COMMISSION</p>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">委託需求表單</h3>
+                        <p class="text-sm leading-7 text-gray-400">填寫後會寄送至繪師信箱，收到後將依排程與需求回覆報價。送出前請先確認已閱讀委託須知。</p>
+                        <div class="mt-6 space-y-3 text-sm text-gray-300">
+                            <p><i class="fas fa-envelope text-lime-300 mr-2"></i>收件信箱：kikineko1103@gmail.com</p>
+                            <p><i class="fas fa-clock text-lime-300 mr-2"></i>通常於 3–5 天內回覆</p>
+                        </div>
+                        <a href="#" onclick="showPage('schedule'); return false" class="inline-flex mt-6 items-center text-lime-300 font-bold text-sm hover:text-white">先查看委託排程 <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                    <form id="commission-request-form" class="commission-form grid sm:grid-cols-2 gap-5" action="https://formsubmit.co/ajax/kikineko1103@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="KIKI NEKO 網站委託申請">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="!hidden">
+                        <div><label for="request-name">稱呼 *</label><input id="request-name" name="稱呼" type="text" autocomplete="name" placeholder="怎麼稱呼你？" required></div>
+                        <div><label for="request-email">Email *</label><input id="request-email" name="email" type="email" autocomplete="email" placeholder="方便回覆的信箱" required></div>
+                        <div><label for="request-contact">社群／聯絡方式</label><input id="request-contact" name="社群或聯絡方式" type="text" placeholder="Discord、X 或其他帳號"></div>
+                        <div><label for="request-project">委託項目 *</label><select id="request-project" name="委託項目" required><option value="" disabled selected>請選擇項目</option><option>插畫</option><option>驚喜包</option><option>Q版／貼圖</option><option>Live2D／模型</option><option>其他／想先詢問</option></select></div>
+                        <div><label for="request-budget">預算範圍</label><select id="request-budget" name="預算範圍"><option>尚未確定，請協助報價</option><option>NT$ 1,000 以下</option><option>NT$ 1,000–3,000</option><option>NT$ 3,000–8,000</option><option>NT$ 8,000 以上</option></select></div>
+                        <div><label for="request-deadline">希望完成日期</label><input id="request-deadline" name="希望完成日期" type="date"></div>
+                        <div class="sm:col-span-2"><label for="request-refs">參考資料連結</label><input id="request-refs" name="參考資料連結" type="url" placeholder="雲端資料、角色設定或參考圖片連結"></div>
+                        <div class="sm:col-span-2"><label for="request-details">委託內容與用途 *</label><textarea id="request-details" name="委託內容與用途" rows="5" placeholder="請描述角色、構圖、使用用途、商用需求及其他希望補充的內容" required></textarea></div>
+                        <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                            <button id="commission-submit" type="submit" class="market-action px-7 py-3 rounded-full font-bold transition-all"><i class="fas fa-paper-plane mr-2"></i>送出委託詢問</button>
+                            <p id="commission-form-status" class="form-status text-sm text-gray-400" role="status" aria-live="polite">表單由 FormSubmit 收件服務轉寄，請勿填寫密碼或敏感個資。</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 委託排程 -->
+    <section id="schedule" class="page-view">
+        <div class="max-w-6xl w-full mx-auto px-4">
+            <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-8 items-start">
+                <div>
+                    <p class="text-xs tracking-[.25em] text-lime-300 mb-3">COMMISSION SCHEDULE</p>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">委託排程</h2>
+                    <p class="text-sm leading-7 text-gray-400 max-w-2xl">在這裡查看目前委託的排單與製作進度。更新內容由繪師管理，訪客只能查看公開進度。</p>
+                    <div class="schedule-panel mt-8 p-6 md:p-8">
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <h3 class="text-xl font-bold">委託排單進度</h3>
+                            <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-lime-300"><i class="fas fa-circle text-[7px] mr-2"></i>公開資訊</span>
+                        </div>
+                        <div id="public-schedule-list" class="space-y-3" aria-live="polite">
+                            <iframe id="schedule-board-frame" title="公開委託排單進度" loading="lazy"></iframe>
+                            <div class="rounded-2xl border border-[var(--taupe)]/20 bg-white/50 px-5 py-6 text-center">
+                                <i class="fas fa-calendar-check text-2xl text-[var(--taupe)] mb-3"></i>
+                                <p class="font-bold text-[var(--dark-text)]">目前尚無公開排單</p>
+                                <p class="text-sm text-gray-500 mt-2">後台啟用後，這裡會顯示委託代稱、項目與目前進度。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="schedule-panel p-6 md:p-8">
+                    <h3 class="text-xl font-bold mb-2">進度說明</h3>
+                    <p class="text-sm text-gray-400 mb-6">公開進度會使用委託代稱，不顯示委託人聯絡資料或私下討論內容。</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-label="委託排程狀態">
+                        <div class="schedule-day p-4"><p class="text-xs text-gray-500 mb-3">排單中</p><p class="font-bold text-white">等待開始</p></div>
+                        <div class="schedule-day p-4"><p class="text-xs text-gray-500 mb-3">製作中</p><p class="font-bold text-white">草稿／完稿</p></div>
+                        <div class="schedule-day p-4"><p class="text-xs text-gray-500 mb-3">已完成</p><p class="font-bold text-white">交件完成</p></div>
+                    </div>
+                    <p class="mt-5 text-xs leading-6 text-gray-500">公開排單只供瀏覽；如需詢問新委託，請前往委託項目頁填寫表單。</p>
+                    <button onclick="showPage('items')" class="market-action w-full mt-6 px-6 py-3 rounded-full font-bold transition-all"><i class="fas fa-list mr-2"></i>前往委託項目</button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1525,7 +1675,20 @@
     <!-- JavaScript 腳本 -->
     <script>
 
-// Paw Background Generator
+        // Google Apps Script public schedule endpoint, added after deployment.
+        const SCHEDULE_BOARD_URL = 'https://script.google.com/macros/s/AKfycbwnYBITpxwF52pvh784zoIYwlg7xV1AQuFkPwT5mVwq20UVivXEYygoHvi4SRE9m0nD5g/exec';
+        const scheduleFrame = document.getElementById('schedule-board-frame');
+        if (SCHEDULE_BOARD_URL && scheduleFrame) {
+            scheduleFrame.src = SCHEDULE_BOARD_URL;
+            scheduleFrame.style.display = 'block';
+            document.getElementById('public-schedule-list').replaceChildren(scheduleFrame);
+            window.addEventListener('message', (event) => {
+                if (event.source !== scheduleFrame.contentWindow || event.data?.type !== 'kiki-schedule-height') return;
+                scheduleFrame.style.height = `${Math.max(130, Math.min(Number(event.data.height) || 130, 2400))}px`;
+            });
+        }
+
+        // Paw Background Generator
         const pawBg = document.getElementById('pawBg');
         for (let i = 0; i < 15; i++) {
             const paw = document.createElement('i');
@@ -1794,6 +1957,40 @@
                     }, 50); // 加上微小延遲讓瀏覽器完成繪製
                 });
             }, 350); // 時間對應上方的 opacity 0.35s 動畫
+        }
+
+        // 以 FormSubmit 收件服務處理靜態網站表單，不需要網站自架郵件伺服器。
+        const commissionForm = document.getElementById('commission-request-form');
+        if (commissionForm) {
+            commissionForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const submitButton = document.getElementById('commission-submit');
+                const status = document.getElementById('commission-form-status');
+                const fields = Object.fromEntries(new FormData(commissionForm).entries());
+                delete fields._honey;
+                submitButton.disabled = true;
+                submitButton.classList.add('opacity-60', 'cursor-wait');
+                status.textContent = '表單送出中，請稍候…';
+                status.className = 'form-status text-sm text-lime-300';
+                try {
+                    const response = await fetch(commissionForm.action, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(fields)
+                    });
+                    const result = await response.json();
+                    if (!response.ok || result.success === false) throw new Error(result.message || 'submission failed');
+                    status.textContent = '已送出委託詢問，謝謝！我會在 3–5 天內以 Email 回覆。';
+                    status.className = 'form-status text-sm text-lime-300';
+                    commissionForm.reset();
+                } catch (error) {
+                    status.textContent = '目前無法送出。請確認網站已上線後再試一次，或直接寄信至 kikineko1103@gmail.com。';
+                    status.className = 'form-status text-sm text-amber-300';
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.classList.remove('opacity-60', 'cursor-wait');
+                }
+            });
         }
 
         // 頁面載入初始化
