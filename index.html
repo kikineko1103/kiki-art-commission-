@@ -10,10 +10,10 @@
     <style>
         :root {
             --bg-very-light-brown: #cfcfcf; 
-            --taupe: #8E8279;              
+            --taupe: #6B5F59;              
             --soft-purple: #E2DFF2;        
             --dark-text: #4A443F;          
-            --accent-purple: #B8C0E0;      
+            --accent-purple: #C8C2D5;      
             --accent-r18: #F87171;
             --fur-white: #FFFFFF;         
         }
@@ -424,6 +424,8 @@
         .glass-nav { background: rgba(173,173,173,.96); border-bottom: 1px solid rgba(68,60,60,.18); backdrop-filter: blur(14px); color: #443C3C; }
         .glass-nav .nav-link { color: #443C3C; opacity: .9; }
         .glass-nav .nav-link:hover, .glass-nav .nav-link.active { color: #443C3C; }
+        #mobile-menu .nav-link.active::after { bottom: 50%; left: -14px; transform: translateY(50%); }
+        #home .text-gray-400, #license p.text-sm.text-center, #items > div > p.text-sm.text-center { color: #625852 !important; opacity: 1; }
         .page-view { padding: 112px 24px 76px; }
         .page-view > div { animation: page-arrive .42s ease both; }
         @keyframes page-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -463,8 +465,8 @@
         @keyframes dialog-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(24px) scale(.985); } }
         @keyframes dialog-backdrop-in { from { background-color: rgba(48,39,39,0); backdrop-filter: blur(0); } to { background-color: rgba(48,39,39,.48); backdrop-filter: blur(5px); } }
         @keyframes dialog-backdrop-out { from { background-color: rgba(48,39,39,.48); backdrop-filter: blur(5px); } to { background-color: rgba(48,39,39,0); backdrop-filter: blur(0); } }
-        .commission-fab { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 900; min-height: 54px; padding: 0 22px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; background: #75628f; color: white; box-shadow: 0 12px 28px rgba(81,61,107,.26); font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; }
-        .commission-fab:hover { transform: translateY(-3px); background: #624b7e; box-shadow: 0 16px 32px rgba(81,61,107,.32); }
+        .commission-fab { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 900; min-height: 54px; padding: 0 22px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; background: #988CA5; color: white; box-shadow: 0 12px 28px rgba(81,61,107,.26); font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; }
+        .commission-fab:hover { transform: translateY(-3px); background: #877B94; box-shadow: 0 16px 32px rgba(81,61,107,.32); }
         .commission-fab:focus-visible, .dialog-close:focus-visible { outline: 3px solid #bd9de0; outline-offset: 3px; }
         #mobile-menu.menu-enter { animation: menu-in .3s cubic-bezier(.2,.75,.25,1) both; transform-origin: top center; }
         #mobile-menu.menu-exit { animation: menu-out .2s ease-in both; transform-origin: top center; pointer-events: none; }
