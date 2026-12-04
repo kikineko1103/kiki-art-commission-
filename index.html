@@ -424,7 +424,8 @@
         .glass-nav { background: rgba(173,173,173,.96); border-bottom: 1px solid rgba(68,60,60,.18); backdrop-filter: blur(14px); color: #443C3C; }
         .glass-nav .nav-link { color: #443C3C; opacity: .9; }
         .glass-nav .nav-link:hover, .glass-nav .nav-link.active { color: #443C3C; }
-        #mobile-menu .nav-link.active::after { bottom: 50%; left: -14px; transform: translateY(50%); }
+        #mobile-menu .nav-link { display: inline-flex; align-items: center; justify-content: center; }
+        #mobile-menu .nav-link.active::after { top: 50%; bottom: auto; left: -14px; transform: translateY(-50%); }
         #home .text-gray-400, #license p.text-sm.text-center, #items > div > p.text-sm.text-center { color: #625852 !important; opacity: 1; }
         .page-view { padding: 112px 24px 76px; }
         .page-view > div { animation: page-arrive .42s ease both; }
@@ -432,6 +433,8 @@
         #home { min-height: 100svh; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.62) 0%, rgba(207,207,207,.18) 54%, rgba(173,173,173,.2) 100%); }
         #home h1 { color: var(--dark-text); letter-spacing: .08em; }
         #home > button.group { background-color: #cfcfcf; color: #443C3C; border-color: rgba(68,60,60,.34); }
+        #home > button.group > span { transition: color .35s ease, text-shadow .35s ease, filter .35s ease; }
+        #home > button.group:hover > span { color: #fff; text-shadow: 0 0 9px rgba(255,255,255,.5); filter: brightness(1.12); }
         #items > div, #portfolio > div, #schedule > div { width: 100%; }
         #items .commission-cards > .hover-card { box-shadow: 0 12px 34px rgba(74,68,63,.06); }
         #portfolio .portfolio-item { border-radius: 18px; box-shadow: 0 8px 24px rgba(74,68,63,.08); }
@@ -447,12 +450,14 @@
             box-shadow: 0 10px 28px rgba(74,68,63,.07); transition: transform .28s ease, box-shadow .28s ease;
         }
         #items .commission-cards > .hover-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(74,68,63,.13); }
-        #items .commission-cards > .hover-card > span:first-child { top: 27px; left: 27px; padding: 5px 12px; }
+        #items .commission-cards > .hover-card > span:first-child:not(.r18-label) { position: static; align-self: flex-start; transform: none; margin: 0 0 -8px; padding: 5px 12px; border-radius: 999px; }
         #items .commission-cards > .hover-card > span:first-child.r18-label { top: 12px; left: 12px; transform: none; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--accent-r18); color: #fff; }
         #items .commission-cards .slider-wrapper { height: 218px; min-height: 218px; border-radius: 16px; }
         #items .commission-cards > .hover-card > .w-full.flex { padding: 0 4px 2px; flex: 1; }
         #items .commission-cards h3 { font-size: 1.2rem; }
         #items .commission-cards .text-red-500 { color: var(--accent-r18); }
+        #items .mb-12 h2 { display: flex; align-items: center; justify-content: center; gap: 18px; }
+        @media (max-width: 520px) { #items .mb-12 h2 { gap: 12px; } }
         #items .commission-cards .border-red-300 { border-color: rgba(180,71,82,.38); }
         #items .commission-cards .bg-red-50 { background: rgba(180,71,82,.09); }
         #items .commission-cards p { min-height: 3rem; }
