@@ -450,7 +450,7 @@
             box-shadow: 0 10px 28px rgba(74,68,63,.07); transition: transform .28s ease, box-shadow .28s ease;
         }
         #items .commission-cards > .hover-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(74,68,63,.13); }
-        #items .commission-cards > .hover-card > span:first-child:not(.r18-label) { position: static; align-self: flex-start; transform: none; margin: 0 0 -8px; padding: 5px 12px; border-radius: 999px; }
+        #items .commission-cards > .hover-card > span:first-child:not(.r18-label) { position: absolute; top: 14px; left: 16px; transform: none; padding: 5px 12px; border-radius: 999px; }
         #items .commission-cards > .hover-card > span:first-child.r18-label { top: 12px; left: 12px; transform: none; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--accent-r18); color: #fff; }
         #items .commission-cards .slider-wrapper { height: 218px; min-height: 218px; border-radius: 16px; }
         #items .commission-cards > .hover-card > .w-full.flex { padding: 0 4px 2px; flex: 1; }
@@ -496,11 +496,11 @@
         @media (prefers-reduced-motion: reduce) { .page-view > div, #items .commission-form-overlay[open], #items .commission-form-overlay.is-closing, #items .commission-form-overlay::backdrop, #items .commission-form-overlay.is-closing::backdrop, #mobile-menu.menu-enter, #mobile-menu.menu-exit { animation: none; } #items .commission-cards > .hover-card, .commission-fab, .step-flow .step-diamond i { transition: none; } }
         @media (max-width: 767px) {
             #items .commission-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-            #items .commission-cards > .hover-card { padding: 13px; gap: 12px; }
+            #items .commission-cards > .hover-card { padding: 46px 13px 13px; gap: 12px; }
             #items .commission-cards > .hover-card > .w-full:first-of-type { grid-row: auto; }
             #items .commission-cards .slider-wrapper { height: 190px; min-height: 190px; }
             #items .commission-cards > .hover-card > .w-full.flex { grid-column: 1; grid-row: auto; padding: 0 6px 8px; }
-            #items .commission-cards > .hover-card > span:first-child { top: 24px; left: 24px; }
+            #items .commission-cards > .hover-card > span:first-child:not(.r18-label) { top: 12px; left: 13px; }
             .commission-fab { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); min-height: 48px; padding: 0 17px; }
         }
         @media (max-width: 480px) { #items .commission-cards { grid-template-columns: 1fr; } #items .commission-cards .slider-wrapper { height: 230px; min-height: 230px; } }
