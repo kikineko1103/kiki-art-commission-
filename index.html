@@ -504,7 +504,13 @@
             .commission-fab { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); min-height: 48px; padding: 0 17px; }
         }
         @media (max-width: 480px) { #items .commission-cards { grid-template-columns: 1fr; } #items .commission-cards .slider-wrapper { height: 230px; min-height: 230px; } }
-    </style>
+        /* Shared alignment for section titles, menu markers, and item badges. */
+        section.page-view h2:has(.cat-icon) { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 24px); text-align: center; }
+        section.page-view h2:has(.cat-icon) > .cat-icon { flex: 0 0 auto; }
+        #items .commission-cards > .hover-card { padding-top: 62px; }
+        #items .commission-cards > .hover-card > span:first-child:not(.r18-label) { position: absolute; top: 16px; left: 16px; }
+        #mobile-menu .nav-link.active::after { top: 0; bottom: 0; left: -18px; display: flex; align-items: center; transform: none; }
+        @media (max-width: 767px) { #items .commission-cards > .hover-card { padding-top: 54px; } }    </style>
 </head>
 <body class="no-select" oncontextmenu="return false;">
     
