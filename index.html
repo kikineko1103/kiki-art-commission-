@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-very-light-brown: #adadad; 
+            --bg-very-light-brown: #cfcfcf; 
             --taupe: #8E8279;              
             --soft-purple: #E2DFF2;        
             --dark-text: #4A443F;          
@@ -95,7 +95,7 @@
         }
 
         .glass-nav {
-            background: rgba(245, 240, 234, 0.85); 
+            background: rgba(173, 173, 173, 0.96); 
             backdrop-filter: blur(8px);
             border-bottom: 2px dashed rgba(142, 130, 121, 0.2);
         }
@@ -421,16 +421,21 @@
         #items .text-gray-300, #items .text-gray-400, #portfolio .text-gray-300, #portfolio .text-gray-400 { color: #6b625c; }
         #items .text-lime-300, #schedule .text-lime-300 { color: var(--taupe); }
         #items .bg-white\/10, #schedule .bg-white\/10 { background: var(--soft-purple); color: var(--taupe); }
-        .glass-nav { background: rgba(245,240,234,.94); border-bottom: 1px solid rgba(142,130,121,.18); backdrop-filter: blur(14px); }
+        .glass-nav { background: rgba(173,173,173,.96); border-bottom: 1px solid rgba(68,60,60,.18); backdrop-filter: blur(14px); color: #443C3C; }
+        .glass-nav .nav-link { color: #443C3C; opacity: .9; }
+        .glass-nav .nav-link:hover, .glass-nav .nav-link.active { color: #443C3C; }
         .page-view { padding: 112px 24px 76px; }
         .page-view > div { animation: page-arrive .42s ease both; }
         @keyframes page-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        #home { min-height: 100svh; background: radial-gradient(ellipse at 50% 44%, rgba(226,223,242,.72), transparent 50%); }
+        #home { min-height: 100svh; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.62) 0%, rgba(207,207,207,.18) 54%, rgba(173,173,173,.2) 100%); }
         #home h1 { color: var(--dark-text); letter-spacing: .08em; }
+        #home > button.group { background-color: #cfcfcf; color: #443C3C; border-color: rgba(68,60,60,.34); }
         #items > div, #portfolio > div, #schedule > div { width: 100%; }
         #items .commission-cards > .hover-card { box-shadow: 0 12px 34px rgba(74,68,63,.06); }
         #portfolio .portfolio-item { border-radius: 18px; box-shadow: 0 8px 24px rgba(74,68,63,.08); }
         #schedule-board-frame { width: 100%; min-height: 130px; border: 0; display: none; }
+        #public-schedule-list { background: #cfcfcf; border-radius: 20px; }
+        #schedule-board-frame { background: #cfcfcf; }
         #schedule .schedule-loading { background: rgba(255,255,255,.72); border: 1px solid rgba(142,130,121,.2); border-radius: 20px; color: var(--dark-text); }
         /* Commission refresh: compact, consistent cards and a focused request dialog. */
         #items .commission-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
